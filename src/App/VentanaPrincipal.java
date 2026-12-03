@@ -1,0 +1,86 @@
+package App;
+
+import java.awt.BorderLayout;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.BorderFactory;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JTabbedPane;
+import javax.swing.SwingConstants;
+
+public class VentanaPrincipal extends JFrame {
+
+	private JTabbedPane pestanas;
+
+	private JMenuItem itmSalir;
+
+	public VentanaPrincipal() {
+
+		setTitle("SportAinoa - Gestion del centro deportivo");
+		setSize(900, 600);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setLocationRelativeTo(null);
+
+		setLayout(new BorderLayout());
+		getContentPane().setBackground(Colores.BLANCO);
+
+		// Titulo superior: unico bloque con fondo verde
+		JLabel titulo = new JLabel("SPORTAINOA", SwingConstants.CENTER);
+		titulo.setFont(new Font("Arial", Font.BOLD, 22));
+		titulo.setOpaque(true);
+		titulo.setBackground(Colores.VERDE_OSCURO);
+		titulo.setForeground(Colores.BLANCO);
+		titulo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		add(titulo, BorderLayout.NORTH);
+
+		// Barra de menu
+		setJMenuBar(crearMenu());
+
+		// Panel de pestañas con las cuatro pantallas
+		pestanas = new JTabbedPane();
+		pestanas.setFont(new Font("Arial", Font.BOLD, 14));
+		pestanas.setBackground(Colores.BLANCO);
+		pestanas.setForeground(Colores.VERDE_OSCURO);
+
+		pestanas.addTab("Gestión de socios", new PanelSocios());
+		pestanas.addTab("Actividades y reservas", new PanelActividades());
+		pestanas.addTab("Gráficas", new PanelGraficas());
+		pestanas.addTab("Ocupación", new PanelOcupacion());
+
+		add(pestanas, BorderLayout.CENTER);
+	}
+
+	private JMenuBar crearMenu() {
+
+		JMenuBar barraMenu = new JMenuBar();
+		barraMenu.setBackground(Colores.BLANCO);
+
+		// Menu Archivo
+		JMenu mnuArchivo = new JMenu("Archivo");
+		mnuArchivo.setForeground(Colores.VERDE_OSCURO);
+		itmSalir = new JMenuItem("Salir");
+		mnuArchivo.add(itmSalir);
+
+		barraMenu.add(mnuArchivo);
+
+		// Evento del menu
+		itmSalir.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				System.exit(0);
+			}
+		});
+
+		return barraMenu;
+	}
+
+	public static void main(String[] args) {
+		VentanaPrincipal ventana = new VentanaPrincipal();
+		ventana.setVisible(true);
+	}
+}
