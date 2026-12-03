@@ -13,6 +13,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 
 public class VentanaPrincipal extends JFrame {
 
@@ -30,7 +31,7 @@ public class VentanaPrincipal extends JFrame {
 		setLayout(new BorderLayout());
 		getContentPane().setBackground(Colores.BLANCO);
 
-		// Titulo superior: unico bloque con fondo verde
+		// Titulo superior
 		JLabel titulo = new JLabel("SPORTAINOA", SwingConstants.CENTER);
 		titulo.setFont(new Font("Arial", Font.BOLD, 22));
 		titulo.setOpaque(true);
@@ -40,7 +41,17 @@ public class VentanaPrincipal extends JFrame {
 		add(titulo, BorderLayout.NORTH);
 
 		// Barra de menu
-		setJMenuBar(crearMenu());
+		JMenuBar barraMenu = new JMenuBar();
+		barraMenu.setBackground(Colores.BLANCO);
+
+		// Menu Archivo
+		JMenu mnuArchivo = new JMenu("Archivo");
+		mnuArchivo.setForeground(Colores.VERDE_OSCURO);
+		itmSalir = new JMenuItem("Salir");
+		mnuArchivo.add(itmSalir);
+
+		barraMenu.add(mnuArchivo);
+		setJMenuBar(barraMenu);
 
 		// Panel de pestañas con las cuatro pantallas
 		pestanas = new JTabbedPane();
@@ -54,32 +65,19 @@ public class VentanaPrincipal extends JFrame {
 		pestanas.addTab("Ocupación", new PanelOcupacion());
 
 		add(pestanas, BorderLayout.CENTER);
-	}
 
-	private JMenuBar crearMenu() {
-
-		JMenuBar barraMenu = new JMenuBar();
-		barraMenu.setBackground(Colores.BLANCO);
-
-		// Menu Archivo
-		JMenu mnuArchivo = new JMenu("Archivo");
-		mnuArchivo.setForeground(Colores.VERDE_OSCURO);
-		itmSalir = new JMenuItem("Salir");
-		mnuArchivo.add(itmSalir);
-
-		barraMenu.add(mnuArchivo);
-
-		// Evento del menu
+		// El boton cierra la ventana
 		itmSalir.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				System.exit(0);
 			}
 		});
-
-		return barraMenu;
 	}
 
 	public static void main(String[] args) {
+		// Color que se ve en los botones mientras se pulsan (tiene que ir antes de crear la ventana)
+		UIManager.put("Button.select", Colores.VERDE_OSCURO);
+
 		VentanaPrincipal ventana = new VentanaPrincipal();
 		ventana.setVisible(true);
 	}
