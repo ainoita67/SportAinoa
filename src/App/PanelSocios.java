@@ -23,7 +23,12 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.border.TitledBorder;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
+
+import Modelo.ListaSocios;
+import Modelo.Socio;
 
 public class PanelSocios extends JPanel {
 
@@ -33,6 +38,9 @@ public class PanelSocios extends JPanel {
 
 	private JTable tabla;
 	private DefaultTableModel modelo;
+
+	// Listado donde se guardan los socios
+	private ListaSocios lista = new ListaSocios();
 
 	public PanelSocios() {
 
@@ -262,16 +270,162 @@ public class PanelSocios extends JPanel {
 		// Evento del boton Alta
 		btnAlta.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				validarFormulario();
+				altaSocio();
 			}
 		});
 
 		// Evento del boton Modificar
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				validarFormulario();
+				modificarSocio();
 			}
 		});
+
+		// Evento del boton Eliminar
+		btnEliminar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				eliminarSocio();
+			}
+		});
+
+		// Al seleccionar una fila de la tabla se cargan sus datos en el formulario
+		tabla.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+			public void valueChanged(ListSelectionEvent e) {
+				// Esperar a que termine el ajuste de la seleccion
+				if (!e.getValueIsAdjusting()) {
+					cargarSocioSeleccionado();
+				}
+			}
+		});
+	}
+
+	// ACCIONES DE LOS BOTONES
+
+	private void altaSocio() {
+
+		if (!validarFormulario()) {
+			return;
+		}
+
+		lista.anadirSocio(leerFormulario());
+		actualizarTabla();
+		limpiarFormulario();
+	}
+
+	private void modificarSocio() {
+
+		int fila = tabla.getSelectedRow();
+
+		if (fila == -1) {
+			mostrarAviso("Selecciona en la tabla el socio que quieres modificar.");
+			return;
+		}
+
+		if (!validarFormulario()) {
+			return;
+		}
+
+		lista.editarSocio(fila, leerFormulario());
+		actualizarTabla();
+		limpiarFormulario();
+	}
+
+	private void eliminarSocio() {
+
+		int fila = tabla.getSelectedRow();
+
+		if (fila == -1) {
+			mostrarAviso("Selecciona en la tabla el socio que quieres eliminar.");
+			return;
+		}
+
+		// Pedir confirmacion mostrando la informacion del socio
+		int respuesta = JOptionPane.showConfirmDialog(PanelSocios.this,
+				"¿Seguro que quieres eliminar este socio?\n\n" + lista.verSocio(fila),
+				"Eliminar socio", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+		if (respuesta == JOptionPane.YES_OPTION) {
+			lista.eliminarSocio(fila);
+			actualizarTabla();
+			limpiarFormulario();
+		}
+	}
+
+	// METODOS AUXILIARES
+
+	// Crea un Socio con los datos escritos en el formulario
+	private Socio leerFormulario() {
+
+		String nombre = txtNombre.getText().trim();
+		String apellidos = txtApellidos.getText().trim();
+		int telefono = Integer.parseInt(txtTelefono.getText().trim());
+		int edad = Integer.parseInt(txtEdad.getText().trim());
+
+		String tipoCuota;
+		if (rbCompleta.isSelected()) {
+			tipoCuota = "Completa";
+		} else if (rbEstudiante.isSelected()) {
+			tipoCuota = "Estudiante";
+		} else {
+			tipoCuota = "Básica";
+		}
+
+		return new Socio(nombre, apellidos, telefono, edad, tipoCuota);
+	}
+
+	// Vuelve a rellenar la tabla con los socios de la lista
+	private void actualizarTabla() {
+
+		// Borra todas las filas
+		modelo.setRowCount(0);
+
+		for (Socio socio : lista.getSocios()) {
+			modelo.addRow(new Object[] {
+					socio.getNombre(),
+					socio.getApellidos(),
+					socio.getTelefono(),
+					socio.getEdad(),
+					socio.getTipoCuota()
+			});
+		}
+	}
+
+	// Pasa los datos del socio seleccionado en la tabla al formulario
+	private void cargarSocioSeleccionado() {
+
+		int fila = tabla.getSelectedRow();
+
+		if (fila == -1) {
+			return;
+		}
+
+		Socio socio = lista.getSocio(fila);
+
+		txtNombre.setText(socio.getNombre());
+		txtApellidos.setText(socio.getApellidos());
+		txtTelefono.setText(String.valueOf(socio.getTelefono()));
+		txtEdad.setText(String.valueOf(socio.getEdad()));
+
+		if (socio.getTipoCuota().equals("Completa")) {
+			rbCompleta.setSelected(true);
+		} else if (socio.getTipoCuota().equals("Estudiante")) {
+			rbEstudiante.setSelected(true);
+		} else {
+			rbBasica.setSelected(true);
+		}
+	}
+
+	// Deja el formulario vacio y quita la seleccion de la tabla
+	private void limpiarFormulario() {
+
+		txtNombre.setText("");
+		txtApellidos.setText("");
+		txtTelefono.setText("");
+		txtEdad.setText("");
+		rbBasica.setSelected(true);
+
+		tabla.clearSelection();
+		txtNombre.requestFocusInWindow();
 	}
 
 	// Comprueba que todos los campos esten rellenos y que telefono y edad sean numeros enteros
