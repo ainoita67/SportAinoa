@@ -9,6 +9,14 @@ public class ListaSocios {
 
 	public ListaSocios() {
 		socios = new ArrayList<Socio>();
+
+		// Socios de ejemplo precargados
+		socios.add(new Socio("Ana", "García López", 612345678, 25, "Básica"));
+		socios.add(new Socio("Luis", "Martínez Pérez", 655123987, 34, "Completa"));
+		socios.add(new Socio("Marta", "Sánchez Ruiz", 699876543, 19, "Estudiante"));
+		socios.add(new Socio("Javier", "Fernández Gil", 634567890, 42, "Completa"));
+		socios.add(new Socio("Lucía", "Romero Díaz", 677234561, 21, "Estudiante"));
+		socios.add(new Socio("Carlos", "Navarro Torres", 622998877, 56, "Básica"));
 	}
 
 	// Añade un socio al final de la lista

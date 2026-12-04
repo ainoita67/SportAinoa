@@ -15,6 +15,8 @@ import javax.swing.JTabbedPane;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
+import Modelo.CentroDeportivo;
+
 public class VentanaPrincipal extends JFrame {
 
 	private JTabbedPane pestanas;
@@ -59,8 +61,11 @@ public class VentanaPrincipal extends JFrame {
 		pestanas.setBackground(Colores.BLANCO);
 		pestanas.setForeground(Colores.VERDE_OSCURO);
 
-		pestanas.addTab("Gestión de socios", new PanelSocios());
-		pestanas.addTab("Actividades y reservas", new PanelActividades());
+		// Datos de la aplicacion: se crean una sola vez y se pasan a las pantallas
+		CentroDeportivo centro = new CentroDeportivo();
+
+		pestanas.addTab("Gestión de socios", new PanelSocios(centro));
+		pestanas.addTab("Actividades y reservas", new PanelActividades(centro));
 		pestanas.addTab("Gráficas", new PanelGraficas());
 		pestanas.addTab("Ocupación", new PanelOcupacion());
 

@@ -27,6 +27,7 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 
+import Modelo.CentroDeportivo;
 import Modelo.ListaSocios;
 import Modelo.Socio;
 
@@ -39,10 +40,12 @@ public class PanelSocios extends JPanel {
 	private JTable tabla;
 	private DefaultTableModel modelo;
 
-	// Listado donde se guardan los socios
-	private ListaSocios lista = new ListaSocios();
+	// Listado de socios (se recibe desde fuera, no se crea aqui)
+	private ListaSocios lista;
 
-	public PanelSocios() {
+	public PanelSocios(CentroDeportivo centro) {
+
+		lista = centro.getSocios();
 
 		setLayout(new BorderLayout(10, 10));
 		setBackground(Colores.BLANCO);
@@ -266,6 +269,9 @@ public class PanelSocios extends JPanel {
 		scroll.setBorder(BorderFactory.createLineBorder(Colores.VERDE_MEDIO, 2));
 
 		add(scroll, BorderLayout.CENTER);
+
+		// Mostrar en la tabla los socios que ya existen
+		actualizarTabla();
 
 		// Evento del boton Alta
 		btnAlta.addActionListener(new ActionListener() {

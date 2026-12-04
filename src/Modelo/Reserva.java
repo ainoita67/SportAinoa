@@ -1,0 +1,59 @@
+package Modelo;
+
+public class Reserva {
+
+	private Socio socio;
+	private Actividad actividad;
+	private String dia;        // "Lunes", "Martes", ...
+	private int plazas;        // numero de plazas reservadas
+
+	// Constructor completo
+	public Reserva(Socio socio, Actividad actividad, String dia, int plazas) {
+		this.socio = socio;
+		this.actividad = actividad;
+		this.dia = dia;
+		this.plazas = plazas;
+	}
+
+	// Getters y setters
+	public Socio getSocio() {
+		return socio;
+	}
+
+	public void setSocio(Socio socio) {
+		this.socio = socio;
+	}
+
+	public Actividad getActividad() {
+		return actividad;
+	}
+
+	public void setActividad(Actividad actividad) {
+		this.actividad = actividad;
+	}
+
+	public String getDia() {
+		return dia;
+	}
+
+	public void setDia(String dia) {
+		this.dia = dia;
+	}
+
+	public int getPlazas() {
+		return plazas;
+	}
+
+	public void setPlazas(int plazas) {
+		this.plazas = plazas;
+	}
+
+	// Texto con toda la informacion de la reserva
+	@Override
+	public String toString() {
+		return "Socio: " + socio.getNombre() + " " + socio.getApellidos()
+				+ "\nActividad: " + actividad.getNombre()
+				+ "\nDía: " + dia
+				+ "\nPlazas: " + plazas;
+	}
+}
