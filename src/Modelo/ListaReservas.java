@@ -7,8 +7,46 @@ public class ListaReservas {
 	// Aqui se guardan todas las reservas
 	private ArrayList<Reserva> reservas;
 
-	public ListaReservas() {
+	public ListaReservas(ListaSocios socios, ListaActividades actividades) {
 		reservas = new ArrayList<Reserva>();
+
+		// Lunes: 3 reservas
+		reservas.add(new Reserva(socios.getSocio(0), actividades.getActividad(6), "Lunes", 1));
+		reservas.add(new Reserva(socios.getSocio(1), actividades.getActividad(8), "Lunes", 2));
+		reservas.add(new Reserva(socios.getSocio(3), actividades.getActividad(9), "Lunes", 1));
+
+		// Martes: 2 reservas
+		reservas.add(new Reserva(socios.getSocio(2), actividades.getActividad(7), "Martes", 1));
+		reservas.add(new Reserva(socios.getSocio(5), actividades.getActividad(5), "Martes", 1));
+
+		// Miércoles: 4 reservas
+		reservas.add(new Reserva(socios.getSocio(0), actividades.getActividad(3), "Miércoles", 2));
+		reservas.add(new Reserva(socios.getSocio(4), actividades.getActividad(6), "Miércoles", 1));
+		reservas.add(new Reserva(socios.getSocio(1), actividades.getActividad(1), "Miércoles", 3));
+		reservas.add(new Reserva(socios.getSocio(3), actividades.getActividad(8), "Miércoles", 1));
+
+		// Jueves: 3 reservas
+		reservas.add(new Reserva(socios.getSocio(2), actividades.getActividad(4), "Jueves", 2));
+		reservas.add(new Reserva(socios.getSocio(5), actividades.getActividad(7), "Jueves", 1));
+		reservas.add(new Reserva(socios.getSocio(4), actividades.getActividad(9), "Jueves", 1));
+
+		// Viernes: 5 reservas
+		reservas.add(new Reserva(socios.getSocio(0), actividades.getActividad(0), "Viernes", 4));
+		reservas.add(new Reserva(socios.getSocio(1), actividades.getActividad(2), "Viernes", 2));
+		reservas.add(new Reserva(socios.getSocio(2), actividades.getActividad(8), "Viernes", 1));
+		reservas.add(new Reserva(socios.getSocio(3), actividades.getActividad(3), "Viernes", 2));
+		reservas.add(new Reserva(socios.getSocio(4), actividades.getActividad(6), "Viernes", 1));
+
+		// Sábado: 6 reservas
+		reservas.add(new Reserva(socios.getSocio(1), actividades.getActividad(0), "Sábado", 6));
+		reservas.add(new Reserva(socios.getSocio(5), actividades.getActividad(5), "Sábado", 2));
+		reservas.add(new Reserva(socios.getSocio(3), actividades.getActividad(4), "Sábado", 2));
+		reservas.add(new Reserva(socios.getSocio(2), actividades.getActividad(1), "Sábado", 3));
+		reservas.add(new Reserva(socios.getSocio(4), actividades.getActividad(7), "Sábado", 1));
+		reservas.add(new Reserva(socios.getSocio(0), actividades.getActividad(2), "Sábado", 2));
+
+		// Domingo: 1 reserva
+		reservas.add(new Reserva(socios.getSocio(5), actividades.getActividad(5), "Domingo", 1));
 	}
 
 	// Añade una reserva al final de la lista
@@ -40,6 +78,17 @@ public class ListaReservas {
 			}
 		}
 		return ocupadas;
+	}
+
+	// Cuenta cuantas reservas hay en un dia (de todas las actividades)
+	public int reservasPorDia(String dia) {
+		int total = 0;
+		for (Reserva reserva : reservas) {
+			if (reserva.getDia().equals(dia)) {
+				total++;
+			}
+		}
+		return total;
 	}
 
 	// Plazas que quedan libres de una actividad en un dia

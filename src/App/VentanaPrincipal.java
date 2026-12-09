@@ -66,7 +66,7 @@ public class VentanaPrincipal extends JFrame {
 
 		pestanas.addTab("Gestión de socios", new PanelSocios(centro));
 		pestanas.addTab("Actividades y reservas", new PanelActividades(centro));
-		pestanas.addTab("Gráficas", new PanelGraficas());
+		pestanas.addTab("Gráficas", new PanelGraficas(centro));
 		pestanas.addTab("Ocupación", new PanelOcupacion());
 
 		add(pestanas, BorderLayout.CENTER);

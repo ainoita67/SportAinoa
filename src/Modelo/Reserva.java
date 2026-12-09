@@ -2,10 +2,13 @@ package Modelo;
 
 public class Reserva {
 
+	// Dias de la semana en los que se puede reservar (los usan el formulario y la grafica)
+	public static final String[] DIAS = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
+
 	private Socio socio;
 	private Actividad actividad;
-	private String dia;        // "Lunes", "Martes", ...
-	private int plazas;        // numero de plazas reservadas
+	private String dia;       
+	private int plazas;       
 
 	// Constructor completo
 	public Reserva(Socio socio, Actividad actividad, String dia, int plazas) {

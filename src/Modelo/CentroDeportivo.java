@@ -12,7 +12,8 @@ public class CentroDeportivo {
 	public CentroDeportivo() {
 		socios = new ListaSocios();
 		actividades = new ListaActividades();
-		reservas = new ListaReservas();
+		// las reservas de ejemplo usan los socios y actividades de arriba
+		reservas = new ListaReservas(socios, actividades);
 	}
 
 	public ListaReservas getReservas() {

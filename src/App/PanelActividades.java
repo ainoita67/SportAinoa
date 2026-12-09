@@ -47,8 +47,6 @@ public class PanelActividades extends JPanel {
 	private JTextField txtPlazas;
 	private JButton btnReservar;
 
-	private String[] dias = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
-
 	// Listas de datos (se reciben desde fuera, no se crean aqui)
 	private ListaActividades listaActividades;
 	private ListaSocios listaSocios;
@@ -194,7 +192,7 @@ public class PanelActividades extends JPanel {
 		formulario.add(lblDia, c);
 
 		// fila 1 columna 1
-		cmbDia = new JComboBox<String>(dias);
+		cmbDia = new JComboBox<String>(Reserva.DIAS);
 		cmbDia.setFont(new Font("Arial", Font.PLAIN, 14));
 		cmbDia.setBackground(Colores.BLANCO);
 		c.gridx = 1;
