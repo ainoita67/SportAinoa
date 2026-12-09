@@ -22,17 +22,17 @@ public class ListaReservas {
 		// Miércoles: 4 reservas
 		reservas.add(new Reserva(socios.getSocio(0), actividades.getActividad(3), "Miércoles", 2));
 		reservas.add(new Reserva(socios.getSocio(4), actividades.getActividad(6), "Miércoles", 1));
-		reservas.add(new Reserva(socios.getSocio(1), actividades.getActividad(1), "Miércoles", 3));
+		reservas.add(new Reserva(socios.getSocio(1), actividades.getActividad(0), "Miércoles", 3));
 		reservas.add(new Reserva(socios.getSocio(3), actividades.getActividad(8), "Miércoles", 1));
 
 		// Jueves: 3 reservas
-		reservas.add(new Reserva(socios.getSocio(2), actividades.getActividad(4), "Jueves", 2));
+		reservas.add(new Reserva(socios.getSocio(2), actividades.getActividad(8), "Jueves", 2));
 		reservas.add(new Reserva(socios.getSocio(5), actividades.getActividad(7), "Jueves", 1));
 		reservas.add(new Reserva(socios.getSocio(4), actividades.getActividad(9), "Jueves", 1));
 
 		// Viernes: 5 reservas
 		reservas.add(new Reserva(socios.getSocio(0), actividades.getActividad(0), "Viernes", 4));
-		reservas.add(new Reserva(socios.getSocio(1), actividades.getActividad(2), "Viernes", 2));
+		reservas.add(new Reserva(socios.getSocio(1), actividades.getActividad(5), "Viernes", 2));
 		reservas.add(new Reserva(socios.getSocio(2), actividades.getActividad(8), "Viernes", 1));
 		reservas.add(new Reserva(socios.getSocio(3), actividades.getActividad(3), "Viernes", 2));
 		reservas.add(new Reserva(socios.getSocio(4), actividades.getActividad(6), "Viernes", 1));
@@ -42,11 +42,11 @@ public class ListaReservas {
 		reservas.add(new Reserva(socios.getSocio(5), actividades.getActividad(5), "Sábado", 2));
 		reservas.add(new Reserva(socios.getSocio(3), actividades.getActividad(4), "Sábado", 2));
 		reservas.add(new Reserva(socios.getSocio(2), actividades.getActividad(1), "Sábado", 3));
-		reservas.add(new Reserva(socios.getSocio(4), actividades.getActividad(7), "Sábado", 1));
-		reservas.add(new Reserva(socios.getSocio(0), actividades.getActividad(2), "Sábado", 2));
+		reservas.add(new Reserva(socios.getSocio(4), actividades.getActividad(6), "Sábado", 1));
+		reservas.add(new Reserva(socios.getSocio(0), actividades.getActividad(3), "Sábado", 2));
 
 		// Domingo: 1 reserva
-		reservas.add(new Reserva(socios.getSocio(5), actividades.getActividad(5), "Domingo", 1));
+		reservas.add(new Reserva(socios.getSocio(5), actividades.getActividad(6), "Domingo", 1));
 	}
 
 	// Añade una reserva al final de la lista
@@ -85,6 +85,17 @@ public class ListaReservas {
 		int total = 0;
 		for (Reserva reserva : reservas) {
 			if (reserva.getDia().equals(dia)) {
+				total++;
+			}
+		}
+		return total;
+	}
+
+	// Cuenta cuantas reservas hay de una actividad (de todos los dias)
+	public int reservasPorActividad(Actividad actividad) {
+		int total = 0;
+		for (Reserva reserva : reservas) {
+			if (reserva.getActividad() == actividad) {
 				total++;
 			}
 		}
