@@ -21,10 +21,15 @@ import Modelo.Actividad;
 import Modelo.CentroDeportivo;
 import Modelo.ListaActividades;
 import Modelo.ListaReservas;
+import Modelo.Reserva;
 
 public class PanelOcupacion extends JPanel {
 
 	private JComboBox<Actividad> cmbActividad;
+	private JComboBox<String> cmbDia;
+
+	// Texto de la opcion del desplegable que muestra el total de la semana
+	private static final String TODA_LA_SEMANA = "Toda la semana";
 	private JLabel lblPorcentaje;
 	private JProgressBar barra;
 
@@ -63,10 +68,25 @@ public class PanelOcupacion extends JPanel {
 		cmbActividad.setFont(new Font("Arial", Font.PLAIN, 14));
 		cmbActividad.setBackground(Colores.BLANCO);
 
+		// Selector de dia: la primera opcion es toda la semana y despues cada dia
+		JLabel lblDia = new JLabel("Día :");
+		lblDia.setFont(new Font("Arial", Font.BOLD, 14));
+		lblDia.setForeground(Colores.NEGRO);
+
+		cmbDia = new JComboBox<String>();
+		cmbDia.addItem(TODA_LA_SEMANA);
+		for (String dia : Reserva.DIAS) {
+			cmbDia.addItem(dia);
+		}
+		cmbDia.setFont(new Font("Arial", Font.PLAIN, 14));
+		cmbDia.setBackground(Colores.BLANCO);
+
 		JPanel selector = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
 		selector.setBackground(Colores.BLANCO);
 		selector.add(lblActividad);
 		selector.add(cmbActividad);
+		selector.add(lblDia);
+		selector.add(cmbDia);
 
 		// construir el bloque superior para titulo y selector
 		JPanel superior = new JPanel(new BorderLayout(10, 10));
@@ -95,8 +115,15 @@ public class PanelOcupacion extends JPanel {
 		lblPorcentaje.setForeground(Colores.VERDE_OSCURO);
 		add(lblPorcentaje, BorderLayout.SOUTH);
 
-		// Evento del JComboBox
+		// Evento del JComboBox de actividad
 		cmbActividad.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				actualizarDatos();
+			}
+		});
+
+		// Evento del JComboBox de dia
+		cmbDia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				actualizarDatos();
 			}
@@ -141,14 +168,27 @@ public class PanelOcupacion extends JPanel {
 	private void actualizarDatos() {
 
 		Actividad actividad = (Actividad) cmbActividad.getSelectedItem();
+		String dia = (String) cmbDia.getSelectedItem();
 
-		// Plazas que totales de la actividad en la semana
-		int plazasSemana = actividad.getAforoMaximo() * 7;
-		int ocupadas = listaReservas.plazasOcupadasSemana(actividad);
+		int plazasTotales;
+		int ocupadas;
+		String texto;
 
-		objetivo = ocupadas * 100 / plazasSemana;
+		if (dia.equals(TODA_LA_SEMANA)) {
+			// Plazas totales de la actividad en la semana 
+			plazasTotales = actividad.getAforoMaximo() * 7;
+			ocupadas = listaReservas.plazasOcupadasSemana(actividad);
+			texto = "Ocupación semanal: ";
+		} else {
+			// Plazas de la actividad solo en el dia elegido
+			plazasTotales = actividad.getAforoMaximo();
+			ocupadas = listaReservas.plazasOcupadas(actividad, dia);
+			texto = "Ocupación del " + dia + ": ";
+		}
 
-		lblPorcentaje.setText("Ocupación semanal: " + objetivo + "%  (" + ocupadas + " de " + plazasSemana + " plazas)");
+		objetivo = ocupadas * 100 / plazasTotales;
+
+		lblPorcentaje.setText(texto + objetivo + "%  (" + ocupadas + " de " + plazasTotales + " plazas)");
 
 		if (timer.isRunning()) {
 			timer.stop();
