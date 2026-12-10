@@ -15,4 +15,8 @@ public class Colores {
 	public static final Color BLANCO = Color.WHITE;                         // #FFFFFF
 	public static final Color NEGRO = Color.BLACK;                         // #000000
 
+	// Colores de aviso para la ocupacion (media y alta)
+	public static final Color NARANJA = new Color(0xF2, 0x99, 0x1D);       // #F2991D
+	public static final Color ROJO = new Color(0xD6, 0x2D, 0x20);          // #D62D20
+
 }
